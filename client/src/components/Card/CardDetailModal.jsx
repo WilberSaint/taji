@@ -1,4 +1,6 @@
 import Modal from '../UI/Modal';
+import DatoReal from '../UI/DatoReal';
+import { datoDeCarta } from '../../utils/datosEnergia';
 import { CARD_TYPE_COLORS, CARD_TYPE_LABELS, rutaPublica } from '../../utils/constants';
 
 /**
@@ -32,6 +34,8 @@ export function CardDetailModal({ card, isOpen, onClose }) {
         {card.description && (
           <p className="text-sm leading-relaxed text-ink-soft">{card.description}</p>
         )}
+
+        <DatoReal dato={datoDeCarta(card)} className="w-full" />
       </div>
     </Modal>
   );

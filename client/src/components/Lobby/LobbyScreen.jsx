@@ -126,6 +126,9 @@ function LobbyRules() {
   return <RulesModal isOpen={showRules} onClose={() => toggleRules(false)} />;
 }
 
+/* El aviso vive en el sitio (ludoenergia.com), no en el juego */
+const URL_PRIVACIDAD = import.meta.env.PROD ? '/privacidad.html' : 'http://localhost:5175/privacidad.html';
+
 const panelBase =
   'bg-surface border border-line rounded-[var(--r-lg)] shadow-e1';
 
@@ -236,12 +239,12 @@ export function LobbyScreen() {
             <Brand size="lg" />
           </div>
           <label htmlFor="name" className="mb-2 block text-xs font-semibold uppercase tracking-wide text-ink-soft">
-            ¿Cómo te llamas?
+            ¿Qué apodo quieres usar?
           </label>
           <input
             id="name"
             type="text"
-            placeholder="Tu nombre"
+            placeholder="Tu apodo"
             maxLength={20}
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
@@ -249,8 +252,14 @@ export function LobbyScreen() {
               if (e.key === 'Enter' && nameInput.trim()) setPlayerName(nameInput.trim());
             }}
             autoFocus
-            className="mb-5 w-full rounded-[var(--r-sm)] border-[1.5px] border-line-strong bg-surface px-4 py-3 text-lg text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-primary focus:ring-4 focus:ring-primary-soft"
+            aria-describedby="name-ayuda"
+            className="w-full rounded-[var(--r-sm)] border-[1.5px] border-line-strong bg-surface px-4 py-3 text-lg text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-primary focus:ring-4 focus:ring-primary-soft"
           />
+
+          <p id="name-ayuda" className="mb-5 mt-2 text-sm text-ink-soft">
+            Lo ven los demás jugadores: no pongas tu nombre completo ni tu escuela.{' '}
+            <a href={URL_PRIVACIDAD} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">Aviso de privacidad</a>
+          </p>
 
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-soft">Elige tu avatar</p>
           <div className="mb-6">

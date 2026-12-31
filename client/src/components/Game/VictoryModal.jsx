@@ -5,6 +5,8 @@ import confetti from 'canvas-confetti';
 import Modal from '../UI/Modal';
 import Button from '../UI/Button';
 import Avatar from '../UI/Avatar';
+import DatoReal from '../UI/DatoReal';
+import { datoAlAzar } from '../../utils/datosEnergia';
 import { leerEstadisticas, porcentajeVictorias } from '../../utils/estadisticas';
 
 const ENERGIAS = [
@@ -88,6 +90,12 @@ function MarcadorPartidas({ abierto }) {
 }
 
 export function VictoryModal({ isOpen, winner, onClose, onNewGame, isWinner, miTablero, fin }) {
+  // Un dato distinto cada vez que termina una partida (no en cada render)
+  const [dato, setDato] = useState(null);
+  useEffect(() => {
+    if (isOpen) setDato(datoAlAzar());
+  }, [isOpen]);
+
   useEffect(() => {
     if (!isOpen || !isWinner || fin?.empate) return;
 
@@ -225,6 +233,8 @@ export function VictoryModal({ isOpen, winner, onClose, onNewGame, isWinner, miT
             en cada render: para entonces el resultado de esta partida ya
             quedó apuntado (lo hace el escucha de victoria en useSocket). */}
         <MarcadorPartidas abierto={isOpen} />
+
+        <DatoReal dato={dato} titulo="Para llevarte de esta partida" className="mt-6" />
 
         <div className="mt-7 flex gap-3">
           <Button variant="secondary" fullWidth onClick={onClose} icon={<Home size={18} />}>

@@ -48,7 +48,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesk"', 'Trebuchet MS', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Trebuchet MS', 'sans-serif'],
         body: ['"Hanken Grotesk"', 'Segoe UI', 'system-ui', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },

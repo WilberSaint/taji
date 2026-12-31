@@ -46,7 +46,7 @@
   --ease-out: cubic-bezier(0,.7,.3,1);
 
   /* tipografía */
-  --font-display: "Bricolage Grotesk", "Trebuchet MS", sans-serif;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
   --font-body: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
 }

@@ -110,6 +110,7 @@ export const I18N = {
     foot_team: 'Team',
     foot_credit: 'Sonora Institute of Technology · SECIHTI',
     foot_license: 'Materials under an open license',
+    foot_priv: 'Privacy notice (in Spanish)',
   },
 };
 

@@ -27,7 +27,10 @@ idiomas). Multijugador en tiempo real por Socket.io.
   Vite vanilla (sin framework), a propósito: tiene que ser ligero para conexiones lentas.
 - `packages/design/tokens.css` — tokens de diseño (color/tipografía/sombra, claro y oscuro),
   fuente única compartida por `site/`. `client/src/styles/globals.css` tiene su propia copia
-  todavía sin unificar con este archivo — pendiente.
+  todavía sin unificar con este archivo — pendiente. Las tipografías van en `packages/design/fuentes/`
+  (archivos propios, sin Google Fonts) y las usan los dos.
+- `site/privacidad.html` — aviso de privacidad. Describe lo que el juego hace de verdad: si se agrega
+  algún dato (estadísticas, cuentas, formularios), se cambia ahí antes de publicar.
 
 Las constantes del juego están **duplicadas** en `client/src/utils/constants.js` y
 `server/utils/constants.js`; hay que mantenerlas sincronizadas.

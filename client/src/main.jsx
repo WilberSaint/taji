@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { initTheme } from './hooks/useTheme';
+import '../../packages/design/fuentes/fuentes.css';
 import './styles/globals.css';
 
 initTheme();
